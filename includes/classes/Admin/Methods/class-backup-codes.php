@@ -219,6 +219,8 @@ if ( ! class_exists( '\WP2FA\Methods\Backup_Codes' ) ) {
 
 			\update_user_meta( $user->ID, self::BACKUP_CODES_META_KEY, $codes_hashed );
 
+			\do_action( WP_2FA_PREFIX . 'backup_codes_generated', $user, $codes_hashed );
+
 			// Unhashed.
 			return $codes;
 		}
@@ -370,6 +372,8 @@ if ( ! class_exists( '\WP2FA\Methods\Backup_Codes' ) ) {
 					if ( \wp_check_password( $code, $code_hashed, $user->ID ) ) {
 						self::delete_code( $user, $code_hashed );
 						self::clear_login_attempts( $user );
+
+						\do_action( WP_2FA_PREFIX . 'backup_code_login', $user, $code_hashed );
 
 						return true;
 					}
